@@ -23,11 +23,28 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    let message = 'An unexpected server error occurred.';
+
+    if (error.response) {
+      if (typeof error.response.data === 'string') {
+        if (error.response.data.includes('ECONNREFUSED')) {
+          message = 'Backend API server is not running on port 5001. Please run "npm start" in the backend directory.';
+        } else {
+          message = error.response.data;
+        }
+      } else if (error.response.data && error.response.data.message) {
+        message = error.response.data.message;
+      } else if (error.response.status === 500) {
+        message = 'Internal server error (500). Please check backend terminal logs.';
+      }
+    } else if (error.request) {
+      message = 'Cannot connect to FixNear backend server on port 5001. Please verify the backend is running.';
+    } else if (error.message) {
+      message = error.message;
+    }
+
     const customError = {
-      message:
-        (error.response && error.response.data && error.response.data.message) ||
-        error.message ||
-        'An unexpected server error occurred.',
+      message,
       status: error.response ? error.response.status : 500,
     };
     return Promise.reject(customError);

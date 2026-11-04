@@ -1,8 +1,5 @@
 const errorHandler = (err, req, res, next) => {
-  let error = { ...err };
-  error.message = err.message;
-
-  console.error(`❌ [Error]: ${err.message}`, err.stack);
+  console.error(`❌ [Error]: ${err.message}`, err);
 
   // Mongoose bad ObjectId
   if (err.name === 'CastError') {
@@ -10,9 +7,9 @@ const errorHandler = (err, req, res, next) => {
     return res.status(404).json({ success: false, message });
   }
 
-  // Mongoose duplicate key
-  if (err.code === 11000) {
-    const message = 'Duplicate field value entered. An account with this email already exists.';
+  // Mongoose duplicate key (support both err.code and MongoDB v6 err.errorResponse.code)
+  if (err.code === 11000 || (err.errorResponse && err.errorResponse.code === 11000)) {
+    const message = 'An account with this email address already exists. Please log in instead.';
     return res.status(400).json({ success: false, message });
   }
 
@@ -22,9 +19,15 @@ const errorHandler = (err, req, res, next) => {
     return res.status(400).json({ success: false, message });
   }
 
-  res.status(error.statusCode || 500).json({
+  // JWT errors
+  if (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError') {
+    return res.status(401).json({ success: false, message: 'Invalid or expired authentication token.' });
+  }
+
+  const statusCode = err.statusCode || err.status || 500;
+  res.status(statusCode).json({
     success: false,
-    message: error.message || 'Server Error occurred.',
+    message: err.message || 'Server Error occurred.',
   });
 };
 

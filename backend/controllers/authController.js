@@ -49,10 +49,8 @@ exports.register = async (req, res, next) => {
 
       let repairerProfile = null;
       if (userRole === 'repairer') {
-        const categories = Array.isArray(serviceCategories)
+        const categories = Array.isArray(serviceCategories) && serviceCategories.length > 0
           ? serviceCategories
-          : serviceCategories
-          ? [serviceCategories]
           : ['Furniture'];
 
         repairerProfile = await Repairer.create({
@@ -108,10 +106,8 @@ exports.register = async (req, res, next) => {
 
       let repairerProfile = null;
       if (userRole === 'repairer') {
-        const categories = Array.isArray(serviceCategories)
+        const categories = Array.isArray(serviceCategories) && serviceCategories.length > 0
           ? serviceCategories
-          : serviceCategories
-          ? [serviceCategories]
           : ['Furniture'];
 
         repairerProfile = {

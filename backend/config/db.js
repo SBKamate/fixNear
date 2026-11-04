@@ -22,9 +22,12 @@ const connectDB = async () => {
   }
 };
 
-const getDBStatus = () => ({
-  connected: isConnected,
-  type: isConnected ? 'MongoDB (Mongoose)' : 'Development In-Memory Store (Auto-fallback)',
-});
+const getDBStatus = () => {
+  const isReallyConnected = isConnected && mongoose.connection && mongoose.connection.readyState === 1;
+  return {
+    connected: isReallyConnected,
+    type: isReallyConnected ? 'MongoDB (Mongoose)' : 'Development In-Memory Store (Auto-fallback)',
+  };
+};
 
 module.exports = { connectDB, getDBStatus };

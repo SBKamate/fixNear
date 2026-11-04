@@ -18,8 +18,19 @@ const aiRoutes = require('./routes/aiRoutes');
 
 const app = express();
 
-// Initialize DB connection
-connectDB();
+const PORT = process.env.PORT || 5001;
+
+const startServer = async () => {
+  // Connect to DB and settle connection before accepting requests
+  await connectDB();
+
+  app.listen(PORT, () => {
+    console.log(`🚀 FixNear Server is running on http://localhost:${PORT}`);
+    console.log(`📡 Healthcheck available at: http://localhost:${PORT}/api/health`);
+  });
+};
+
+startServer();
 
 // Middleware
 app.use(express.json());
@@ -72,13 +83,6 @@ app.get('/', (req, res) => {
 
 // Central Error Handler
 app.use(errorHandler);
-
-const PORT = process.env.PORT || 5001;
-
-const server = app.listen(PORT, () => {
-  console.log(`🚀 FixNear Server is running on http://localhost:${PORT}`);
-  console.log(`📡 Healthcheck available at: http://localhost:${PORT}/api/health`);
-});
 
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err) => {
