@@ -183,7 +183,7 @@ const HomePage = () => {
       </section>
 
       {/* Service Categories Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="categories" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <span className="text-xs font-bold uppercase tracking-widest text-teal-600 bg-teal-50 px-3 py-1 rounded-full border border-teal-100">
             Expertise Directory
@@ -204,7 +204,7 @@ const HomePage = () => {
       </section>
 
       {/* How FixNear Works */}
-      <section className="bg-white py-16 px-4 sm:px-6 lg:px-8 border-y border-slate-200/80">
+      <section id="how-it-works" className="bg-white py-16 px-4 sm:px-6 lg:px-8 border-y border-slate-200/80 scroll-mt-24">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
             <span className="text-xs font-bold uppercase tracking-widest text-teal-600 bg-teal-50 px-3 py-1 rounded-full border border-teal-100">
@@ -280,25 +280,25 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* College Project Evaluation Note Banner */}
+      {/* Technician Onboarding Marketplace Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-6 rounded-2xl bg-indigo-50 border border-indigo-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
-              🎓
-            </div>
-            <div>
-              <h4 className="font-bold text-indigo-950 text-sm">Reviewing for College Mini-Project?</h4>
-              <p className="text-xs text-indigo-700">
-                Explore complete System Architecture, Use Case Diagrams, Data Flow Diagrams (DFD), and ERD documentation.
-              </p>
-            </div>
+        <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl border border-navy-700">
+          <div className="space-y-2">
+            <span className="text-xs font-bold uppercase tracking-widest text-teal-400 bg-navy-700/80 px-3 py-1 rounded-full border border-teal-500/30">
+              For Independent Technicians
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Are You a Skilled Local Repairer?
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
+              Join FixNear's neighborhood circular network. Receive verified customer repair requests, set your own quotes, build your local reputation, and expand your service business.
+            </p>
           </div>
           <Link
-            to="/college-docs"
-            className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm whitespace-nowrap transition-colors"
+            to="/register"
+            className="px-6 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg whitespace-nowrap transition-all"
           >
-            Open Evaluation Hub
+            Join as a Service Partner
           </Link>
         </div>
       </section>

@@ -46,12 +46,10 @@ const Footer = () => {
                 <Link to="/repairers" className="hover:text-white transition-colors">Find Local Repairers</Link>
               </li>
               <li>
-                <Link to="/login" className="hover:text-white transition-colors">Technician Portal</Link>
+                <a href="/#how-it-works" className="hover:text-white transition-colors">How It Works</a>
               </li>
               <li>
-                <Link to="/college-docs" className="hover:text-white text-indigo-300 font-semibold transition-colors flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5" /> Project Docs & Diagrams
-                </Link>
+                <a href="/#categories" className="hover:text-white transition-colors">Browse Services</a>
               </li>
             </ul>
           </div>
@@ -68,16 +66,15 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* College Review Note */}
+          {/* For Technicians */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-teal-400">Project Meta</h4>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Designed as a College Mini-Project Demonstration in Full Stack MERN development.
-            </p>
-            <div className="text-[11px] text-slate-400 space-y-1">
-              <p>Stack: React 18, Vite, Tailwind, Express, MongoDB Atlas, Cloudinary.</p>
-              <p className="text-teal-400 font-medium">Status: Live Prototype & Active Hub</p>
-            </div>
+            <h4 className="text-sm font-bold uppercase tracking-wider text-teal-400">For Technicians</h4>
+            <ul className="space-y-2 text-xs text-slate-300">
+              <li><Link to="/register" className="hover:text-white transition-colors">Join as a Service Partner</Link></li>
+              <li><Link to="/login" className="hover:text-white transition-colors">Technician Portal Login</Link></li>
+              <li><span className="text-slate-400">Verified Hub Standards</span></li>
+              <li><span className="text-slate-400">Circular Repair Guarantee</span></li>
+            </ul>
           </div>
         </div>
 
