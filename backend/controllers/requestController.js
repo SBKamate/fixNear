@@ -1,4 +1,5 @@
 const ServiceRequest = require('../models/ServiceRequest');
+const User = require('../models/User');
 const { getDBStatus } = require('../config/db');
 const { uploadImage } = require('../services/storageService');
 const mockDB = require('../services/mockDatabase');
@@ -36,13 +37,29 @@ exports.createRequest = async (req, res, next) => {
       recommendedAction: `Inspect ${category.toLowerCase()} hardware and assess repairable components rather than discarding.`,
     };
 
-    const customerId = req.user ? req.user._id : 'usr_guest_demo';
-    const finalCustomerName = (req.user && req.user.name) || customerName || 'FixNear Guest Customer';
-    const finalCustomerPhone = (req.user && req.user.phone) || customerPhone || '+91 99000 11223';
+    let customerId = req.user ? req.user._id : null;
+    const finalCustomerName = (req.user && req.user.name) || customerName || 'FixNear Customer';
+    const finalCustomerPhone = (req.user && req.user.phone) || customerPhone || '+91 98765 43210';
 
     const dbStatus = getDBStatus();
 
     if (dbStatus.connected) {
+      if (!customerId) {
+        const demoCust = await User.findOne({ email: 'customer@fixnear.com' });
+        if (demoCust) {
+          customerId = demoCust._id;
+        } else {
+          const newCust = await User.create({
+            name: finalCustomerName,
+            email: `guest_${Date.now()}@fixnear.com`,
+            password: 'password123',
+            phone: finalCustomerPhone,
+            role: 'customer',
+          });
+          customerId = newCust._id;
+        }
+      }
+
       const newRequest = await ServiceRequest.create({
         customerId,
         customerName: finalCustomerName,
@@ -64,6 +81,7 @@ exports.createRequest = async (req, res, next) => {
         data: newRequest,
       });
     } else {
+      if (!customerId) customerId = 'usr_cust_001';
       const newMockRequest = {
         _id: `req_${Date.now()}`,
         customerId,

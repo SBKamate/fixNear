@@ -5,7 +5,9 @@ const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(localStorage.getItem('fixnear_token') || null);
+  const storedToken = typeof window !== 'undefined' ? localStorage.getItem('fixnear_token') : null;
+  const initialToken = storedToken && storedToken !== 'null' && storedToken !== 'undefined' ? storedToken : null;
+  const [token, setToken] = useState(initialToken);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

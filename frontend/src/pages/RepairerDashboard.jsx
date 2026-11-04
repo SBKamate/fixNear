@@ -54,8 +54,14 @@ const RepairerDashboard = () => {
       }
 
       if (repairerRes.status === 'fulfilled' && repairerRes.value.data) {
+        const currentUid = user?.id || user?._id;
         const found = repairerRes.value.data.data.find(
-          (r) => r.userId === user?._id || r.userId?._id === user?._id || r.user?._id === user?._id
+          (r) =>
+            r.userId === currentUid ||
+            r.userId?._id === currentUid ||
+            r.userId?.id === currentUid ||
+            r.user?._id === currentUid ||
+            r.user?.id === currentUid
         );
         if (found) setProfile(found);
       }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Calendar, DollarSign, Clock, ShieldCheck, Check } from 'lucide-react';
 import { bookingService } from '../services/api';
 
@@ -13,6 +13,12 @@ const BookingModal = ({ isOpen, onClose, repairer, customerRequests = [], onSucc
   const [notes, setNotes] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (customerRequests && customerRequests.length > 0) {
+      setSelectedRequestId(customerRequests[0]._id);
+    }
+  }, [customerRequests, isOpen]);
 
   if (!isOpen || !repairer) return null;
 

@@ -15,8 +15,8 @@ const upload = require('../middleware/uploadMiddleware');
 router.route('/')
   .get(getAllRequests)
   .post(upload.single('image'), (req, res, next) => {
-    // If auth header present, verify user, otherwise allow guest/demo
-    if (req.headers.authorization) {
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer') && !authHeader.includes('null') && !authHeader.includes('undefined')) {
       return protect(req, res, next);
     }
     next();

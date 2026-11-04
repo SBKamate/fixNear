@@ -72,6 +72,7 @@ exports.register = async (req, res, next) => {
         token,
         user: {
           id: user._id,
+          _id: user._id,
           name: user.name,
           email: user.email,
           phone: user.phone,
@@ -196,6 +197,7 @@ exports.login = async (req, res, next) => {
         token,
         user: {
           id: user._id,
+          _id: user._id,
           name: user.name,
           email: user.email,
           phone: user.phone,
@@ -232,6 +234,7 @@ exports.login = async (req, res, next) => {
         token,
         user: {
           id: user._id,
+          _id: user._id,
           name: user.name,
           email: user.email,
           phone: user.phone,
@@ -267,6 +270,7 @@ exports.getMe = async (req, res, next) => {
       success: true,
       user: {
         id: req.user._id,
+        _id: req.user._id,
         name: req.user.name,
         email: req.user.email,
         phone: req.user.phone,
