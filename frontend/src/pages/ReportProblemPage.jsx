@@ -157,7 +157,12 @@ const ReportProblemPage = () => {
         setError('Unexpected response from server.');
       }
     } catch (err) {
-      setError(err.message || 'Failed to submit repair request. Please try again.');
+      console.error('Submission error:', err);
+      const errorMsg =
+        err.message ||
+        (err.response && err.response.data && err.response.data.message) ||
+        'Failed to submit repair request. Please ensure the backend server is running on port 5001.';
+      setError(errorMsg);
     } finally {
       setLoading(false);
     }

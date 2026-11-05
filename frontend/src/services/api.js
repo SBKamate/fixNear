@@ -14,6 +14,10 @@ api.interceptors.request.use(
     if (token && token !== 'null' && token !== 'undefined') {
       config.headers.Authorization = `Bearer ${token}`;
     }
+    // For multipart FormData uploads, remove Content-Type so browser can attach boundary parameter
+    if (config.data instanceof FormData) {
+      delete config.headers['Content-Type'];
+    }
     return config;
   },
   (error) => Promise.reject(error)
@@ -60,12 +64,7 @@ export const authService = {
 
 // Service requests endpoints
 export const requestService = {
-  create: (formData) =>
-    api.post('/requests', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    }),
+  create: (formData) => api.post('/requests', formData),
   getMyRequests: () => api.get('/requests/my'),
   getAll: (params) => api.get('/requests', { params }),
   getById: (id) => api.get(`/requests/${id}`),

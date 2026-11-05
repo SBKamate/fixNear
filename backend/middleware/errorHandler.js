@@ -1,6 +1,11 @@
 const errorHandler = (err, req, res, next) => {
   console.error(`❌ [Error]: ${err.message}`, err);
 
+  // Multer file upload errors
+  if (err.name === 'MulterError') {
+    return res.status(400).json({ success: false, message: `Image upload error: ${err.message}` });
+  }
+
   // Mongoose bad ObjectId
   if (err.name === 'CastError') {
     const message = `Resource not found with id of ${err.value}`;
