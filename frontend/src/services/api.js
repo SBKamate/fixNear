@@ -95,12 +95,7 @@ export const reviewService = {
 
 // AI diagnostics endpoint
 export const aiService = {
-  analyzeImage: (formData) =>
-    api.post('/ai/analyze-image', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    }),
+  analyzeImage: (formData) => api.post('/ai/analyze-image', formData),
 };
 
 // Health status endpoint
