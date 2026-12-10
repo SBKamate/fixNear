@@ -24,7 +24,7 @@ function App() {
         <Route
           path="request/:id/rate"
           element={
-            <ProtectedRoute allowedRoles={['customer', 'admin']}>
+            <ProtectedRoute allowedRoles={['customer', 'repairer']}>
               <RateRepairerPage />
             </ProtectedRoute>
           }
