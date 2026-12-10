@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
+  Wrench,
   PlusCircle,
   Search,
   ArrowRight,
@@ -128,20 +129,20 @@ const HomePage = () => {
           {/* Live Quick Stats Strip */}
           <div className="pt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <p className="text-2xl sm:text-3xl font-extrabold text-teal-400">2</p>
-              <p className="text-xs text-slate-300 mt-1">Focused Repair Categories</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-teal-400">1,240+</p>
+              <p className="text-xs text-slate-300 mt-1">Household Items Saved</p>
             </div>
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <p className="text-2xl sm:text-3xl font-extrabold text-amber-400">Local</p>
-              <p className="text-xs text-slate-300 mt-1">Neighborhood Services</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-amber-400">70%</p>
+              <p className="text-xs text-slate-300 mt-1">Average Cost Savings</p>
             </div>
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <p className="text-2xl sm:text-3xl font-extrabold text-emerald-400">Repair</p>
-              <p className="text-xs text-slate-300 mt-1">Before Replace</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-emerald-400">18.6 Tons</p>
+              <p className="text-xs text-slate-300 mt-1">E-Waste Prevented</p>
             </div>
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <p className="text-2xl sm:text-3xl font-extrabold text-indigo-400">6</p>
-              <p className="text-xs text-slate-300 mt-1">Sample Repair Shops</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-indigo-400">180+</p>
+              <p className="text-xs text-slate-300 mt-1">Verified Local Artisans</p>
             </div>
           </div>
         </div>

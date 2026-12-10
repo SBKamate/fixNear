@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   ArrowRight
 } from 'lucide-react';
-import { requestService } from '../services/api';
+import { requestService, aiService } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
 const ReportProblemPage = () => {

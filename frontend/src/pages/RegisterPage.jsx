@@ -235,7 +235,7 @@ const RegisterPage = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  Select Your Repair Speciality
+                  Select Your Repair Skills (Multi-select)
                 </label>
                 <div className="flex flex-wrap gap-1.5">
                   {allCategories.map((cat) => (

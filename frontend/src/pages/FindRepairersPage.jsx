@@ -101,11 +101,22 @@ const FindRepairersPage = () => {
           Find Local Repair Specialists
         </h1>
         <p className="text-slate-600 text-sm max-w-2xl leading-relaxed">
-          Discover furniture and plumbing specialists near your neighborhood. Filter by service, area, and availability.
+          Discover verified technicians near your neighborhood. Filter by expertise category, area, and real-time availability.
         </p>
       </div>
 
-      
+      {/* Notice Banner regarding Sample / Verified Data as requested in instructions */}
+      <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-start gap-3">
+        <Info className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+        <div>
+          <p className="font-bold">Transparent Demonstration Notice:</p>
+          <p className="text-amber-800 text-xs mt-0.5 leading-relaxed">
+            {isFallbackData
+              ? 'Displaying labeled development demonstration repairer profiles. Newly registered repairer accounts in MongoDB Atlas will seamlessly show up alongside.'
+              : 'Connected to live database. Showing registered neighborhood technicians & certified circular economy hub partners.'}
+          </p>
+        </div>
+      </div>
 
       {/* Filter and Search Bar */}
       <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-soft space-y-5">

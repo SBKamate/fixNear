@@ -6,7 +6,7 @@ const connectDB = async () => {
   const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/fixnear';
   try {
     const conn = await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 10000, // 1.5s fast fail for smooth dev fallback
+      serverSelectionTimeoutMS: 1500, // 1.5s fast fail for smooth dev fallback
     });
     isConnected = true;
     console.log(`✅ [MongoDB Connected]: ${conn.connection.host}`);
