@@ -269,12 +269,20 @@ const CustomerDashboard = () => {
                         <Calendar className="w-3.5 h-3.5 text-slate-400" />
                         Target: {req.preferredDate} ({req.preferredTime})
                       </span>
-                      {req.assignedRepairerName && (
-                        <span className="flex items-center gap-1 text-teal-700 font-semibold">
-                          <Wrench className="w-3.5 h-3.5" />
-                          Fixer: {req.assignedRepairerName}
-                        </span>
-                      )}
+                                        {req.assignedRepairerName && (
+                     <span className="flex items-center gap-1 text-teal-700 font-semibold">
+                       <Wrench className="w-3.5 h-3.5" />
+                       Fixer: {req.assignedRepairerName}
+                       {(req.assignedRepairerPhone || req.assignedRepairerId?.phone) && (
+                         <a
+                           href={`tel:${req.assignedRepairerPhone || req.assignedRepairerId?.phone}`}
+                           className="ml-1 font-mono underline text-navy-900"
+                         >
+                           ({req.assignedRepairerPhone || req.assignedRepairerId?.phone})
+                         </a>
+                       )}
+                     </span>
+                   )}
                     </div>
                   </div>
                 </div>
@@ -332,9 +340,14 @@ const CustomerDashboard = () => {
                 className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-2"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-navy-900">
-                    Fixer: {booking.repairerId?.name || 'Local Specialist'}
-                  </span>
+                                <span className="font-bold text-navy-900">
+                 Fixer: {booking.repairerId?.name || 'Local Specialist'}
+                 {booking.repairerId?.phone && (
+                   <span className="ml-1.5 font-mono text-teal-700">
+                     ({booking.repairerId.phone})
+                   </span>
+                 )}
+               </span> 
                   <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
                     ₹{booking.agreedPrice}
                   </span>

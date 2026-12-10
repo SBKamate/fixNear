@@ -164,13 +164,17 @@ exports.getMyRequests = async (req, res, next) => {
 
     if (dbStatus.connected) {
       let requests;
-      if (userRole === 'repairer') {
+          if (userRole === 'repairer') {
         // Repairer sees requests assigned to them or pending requests matching their categories
         requests = await ServiceRequest.find({
           $or: [{ assignedRepairerId: req.user._id }, { status: 'pending' }],
-        }).sort({ createdAt: -1 });
+        })
+          .populate('assignedRepairerId', 'name phone')
+          .sort({ createdAt: -1 });
       } else {
-        requests = await ServiceRequest.find({ customerId: req.user._id }).sort({ createdAt: -1 });
+        requests = await ServiceRequest.find({ customerId: req.user._id })
+          .populate('assignedRepairerId', 'name phone')
+          .sort({ createdAt: -1 });
       }
 
       return res.status(200).json({
@@ -270,7 +274,7 @@ exports.getRequestById = async (req, res, next) => {
     const dbStatus = getDBStatus();
 
     if (dbStatus.connected) {
-      const request = await ServiceRequest.findById(id);
+      const request = await ServiceRequest.findById(id).populate('assignedRepairerId', 'name phone');
       if (!request) {
         return res.status(404).json({ success: false, message: 'Repair request not found' });
       }
@@ -317,6 +321,7 @@ exports.updateRequestStatus = async (req, res, next) => {
       if (status === 'accepted' && req.user) {
         request.assignedRepairerId = req.user._id;
         request.assignedRepairerName = req.user.name;
+         request.assignedRepairerPhone = req.user.phone || '';
       }
 
       await request.save();

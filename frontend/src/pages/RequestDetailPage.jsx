@@ -166,6 +166,22 @@ const RequestDetailPage = () => {
                   <User className="w-4 h-4 text-slate-400" />
                   <span className="font-semibold text-slate-800">Customer:</span> {request.customerName} ({request.customerPhone})
                 </div>
+
+                {request.assignedRepairerName && (
+                  <div className="flex items-center gap-2">
+                    <Wrench className="w-4 h-4 text-teal-600" />
+                    <span className="font-semibold text-slate-800">Assigned Repairer:</span>{' '}
+                    {request.assignedRepairerName}
+                    {(request.assignedRepairerPhone || request.assignedRepairerId?.phone) && (
+                      <a
+                        href={`tel:${request.assignedRepairerPhone || request.assignedRepairerId?.phone}`}
+                        className="ml-1 font-mono text-teal-700 font-semibold underline"
+                      >
+                        ({request.assignedRepairerPhone || request.assignedRepairerId?.phone})
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Estimate Pill */}

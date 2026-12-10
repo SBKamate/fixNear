@@ -59,6 +59,11 @@ const serviceRequestSchema = new mongoose.Schema({
     type: String,
     default: '',
   },
+  
+  assignedRepairerPhone: {
+    type: String,
+    default: '',
+  },
   estimatedCost: {
     type: String,
     default: 'Awaiting Quote',
