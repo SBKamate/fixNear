@@ -8,6 +8,7 @@ import CustomerDashboard from './pages/CustomerDashboard';
 import RepairerDashboard from './pages/RepairerDashboard';
 import RequestDetailPage from './pages/RequestDetailPage';
 import DocumentationPage from './pages/DocumentationPage';
+import RateRepairerPage from './pages/RateRepairerPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -20,6 +21,14 @@ function App() {
         <Route path="report" element={<ReportProblemPage />} />
         <Route path="repairers" element={<FindRepairersPage />} />
         <Route path="request/:id" element={<RequestDetailPage />} />
+        <Route
+          path="request/:id/rate"
+          element={
+            <ProtectedRoute allowedRoles={['customer', 'admin']}>
+              <RateRepairerPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="college-docs" element={<DocumentationPage />} />
 
         {/* Protected Customer Dashboard */}

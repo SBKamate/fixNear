@@ -18,7 +18,7 @@ const Footer = () => {
               </span>
             </div>
             <p className="text-slate-300 text-sm leading-relaxed max-w-sm">
-              FixNear is a sustainable circular economy platform dedicated to reviving damaged household goods, empowering local repair technicians, and reducing landfill waste.
+              FixNear is a local repair platform focused on furniture restoration and plumbing services, supporting repair, reuse and neighborhood specialists.
             </p>
             <div className="flex items-center gap-4 pt-2">
               <div className="flex items-center gap-2 text-xs text-teal-300 bg-navy-800/80 px-3 py-1.5 rounded-lg border border-navy-700">
@@ -59,10 +59,7 @@ const Footer = () => {
             <h4 className="text-sm font-bold uppercase tracking-wider text-teal-400">Categories</h4>
             <ul className="space-y-2 text-xs text-slate-300">
               <li><Link to="/report?category=Furniture" className="hover:text-white transition-colors">Wood & Furniture Restoration</Link></li>
-              <li><Link to="/report?category=Electronics" className="hover:text-white transition-colors">Electronics & Motherboards</Link></li>
-              <li><Link to="/report?category=Home%20Appliances" className="hover:text-white transition-colors">Home & Kitchen Appliances</Link></li>
               <li><Link to="/report?category=Plumbing" className="hover:text-white transition-colors">Plumbing & Water Leakage</Link></li>
-              <li><Link to="/report?category=Electrical" className="hover:text-white transition-colors">Electrical Wiring & Switches</Link></li>
             </ul>
           </div>
 
@@ -83,7 +80,7 @@ const Footer = () => {
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-teal-400" />
-              Verified Local Hub
+              Local Repair Network
             </span>
             <span className="text-slate-500">•</span>
             <span>Zero Landfill Mission</span>

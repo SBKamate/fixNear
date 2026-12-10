@@ -90,6 +90,7 @@ export const bookingService = {
 export const reviewService = {
   create: (reviewData) => api.post('/reviews', reviewData),
   getForRepairer: (repairerId) => api.get(`/reviews/repairer/${repairerId}`),
+  getForRequest: (requestId) => api.get(`/reviews/request/${requestId}`),
 };
 
 // AI diagnostics endpoint

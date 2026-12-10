@@ -26,7 +26,7 @@ const FindRepairersPage = () => {
   const [isFallbackData, setIsFallbackData] = useState(false);
 
   // Filters
-  const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'All');
+  const [selectedCategory, setSelectedCategory] = useState(['Furniture', 'Plumbing'].includes(searchParams.get('category')) ? searchParams.get('category') : 'All');
   const [locationQuery, setLocationQuery] = useState(searchParams.get('location') || '');
   const [searchQuery, setSearchQuery] = useState('');
   const [availability, setAvailability] = useState('All');
@@ -36,15 +36,7 @@ const FindRepairersPage = () => {
   const [customerRequests, setCustomerRequests] = useState([]);
   const [notification, setNotification] = useState({ message: '', type: 'info' });
 
-  const categories = [
-    'All',
-    'Furniture',
-    'Electronics',
-    'Home Appliances',
-    'Plumbing',
-    'Electrical',
-    'Other',
-  ];
+  const categories = ['All', 'Furniture', 'Plumbing'];
 
   const fetchRepairers = async () => {
     setLoading(true);
@@ -210,7 +202,7 @@ const FindRepairersPage = () => {
           <div className="w-14 h-14 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto">
             <Users className="w-7 h-7" />
           </div>
-          <h3 className="text-lg font-bold text-navy-900">No Repairers Found Matching Filters</h3>
+          <h3 className="text-lg font-bold text-navy-900">No Furniture or Plumbing Shops Found</h3>
           <p className="text-xs text-slate-500 max-w-sm mx-auto">
             Try choosing "All" categories or resetting the area search to view all nearby repairers.
           </p>

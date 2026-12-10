@@ -38,14 +38,7 @@ const RegisterPage = () => {
   const { register } = useAuth();
   const navigate = useNavigate();
 
-  const allCategories = [
-    'Furniture',
-    'Electronics',
-    'Home Appliances',
-    'Plumbing',
-    'Electrical',
-    'Other',
-  ];
+  const allCategories = ['Furniture', 'Plumbing'];
 
   const toggleCategory = (cat) => {
     if (serviceCategories.includes(cat)) {
@@ -87,7 +80,7 @@ const RegisterPage = () => {
         payload.location = location;
         payload.experience = experience;
         payload.description =
-          description || 'Certified neighborhood repair specialist dedicated to circular reuse.';
+          description || 'Furniture or plumbing specialist focused on repair, reuse and reliable local service.';
       }
 
       await register(payload);

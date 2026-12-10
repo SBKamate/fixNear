@@ -183,7 +183,7 @@ const RequestDetailPage = () => {
               </div>
               <p className="text-teal-800 leading-relaxed text-[11px]">
                 {request.aiDiagnosis?.recommendedAction ||
-                  'Refurbishment will preserve mechanical integrity and spare up to 14.5 kg of avoided carbon emissions.'}
+                  'Repairing furniture or fixing a plumbing issue can extend useful life and avoid unnecessary replacement.'}
               </p>
             </div>
           </div>

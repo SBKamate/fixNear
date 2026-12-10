@@ -13,7 +13,8 @@ import {
   ChevronRight,
   ShieldCheck,
   Wrench,
-  DollarSign
+  DollarSign,
+  Star
 } from 'lucide-react';
 import { requestService, bookingService } from '../services/api';
 import StatusBadge from '../components/StatusBadge';
@@ -287,6 +288,16 @@ const CustomerDashboard = () => {
                     <span>View Details</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </Link>
+
+                  {req.status === 'completed' && req.assignedRepairerId && (
+                    <Link
+                      to={`/request/${req._id}/rate`}
+                      className="px-3.5 py-2 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl transition-colors flex items-center gap-1.5"
+                    >
+                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                      <span>Rate Repairer</span>
+                    </Link>
+                  )}
 
                   {req.status === 'pending' && (
                     <button

@@ -26,7 +26,7 @@ const ReportProblemPage = () => {
   const fileInputRef = useRef(null);
 
   // Form states
-  const [category, setCategory] = useState(searchParams.get('category') || 'Furniture');
+  const [category, setCategory] = useState(['Furniture', 'Plumbing'].includes(searchParams.get('category')) ? searchParams.get('category') : 'Furniture');
   const [description, setDescription] = useState('');
   const [location, setLocation] = useState('Koramangala, Bengaluru');
   const [preferredDate, setPreferredDate] = useState(
@@ -49,14 +49,13 @@ const ReportProblemPage = () => {
   // AI Diagnostic modular preview
   const [aiPreview, setAiPreview] = useState({
     circularScore: 88,
-    carbonSavings: '14.2 kg CO2',
-    tip: 'Repairing instead of replacing prevents toxic e-waste & saves raw timber.',
+    circularBenefit: 'Keeps useful materials in circulation.',
+    tip: 'Repairing instead of replacing keeps useful materials in circulation and can prevent avoidable water loss.',
   });
 
   useEffect(() => {
-    if (searchParams.get('category')) {
-      setCategory(searchParams.get('category'));
-    }
+    const requestedCategory = searchParams.get('category');
+    setCategory(['Furniture', 'Plumbing'].includes(requestedCategory) ? requestedCategory : 'Furniture');
   }, [searchParams]);
 
   useEffect(() => {
@@ -168,14 +167,7 @@ const ReportProblemPage = () => {
     }
   };
 
-  const categories = [
-    'Furniture',
-    'Electronics',
-    'Home Appliances',
-    'Plumbing',
-    'Electrical',
-    'Other',
-  ];
+  const categories = ['Furniture', 'Plumbing'];
 
   // Success Confirmation Screen
   if (submittedRequest) {
@@ -213,8 +205,8 @@ const ReportProblemPage = () => {
               <span className="font-semibold text-slate-800">{submittedRequest.preferredDate}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-500">Estimated Circular Saving:</span>
-              <span className="font-semibold text-emerald-700">~14.5 kg CO2 avoided</span>
+              <span className="text-slate-500">Circular Economy Benefit:</span>
+              <span className="font-semibold text-emerald-700">Repair and reuse</span>
             </div>
           </div>
 
@@ -259,7 +251,7 @@ const ReportProblemPage = () => {
           Report a Damaged Product
         </h1>
         <p className="text-slate-600 text-sm max-w-xl mx-auto">
-          Upload a photo and details of your broken furniture, electronics, or appliance. We'll connect you with local neighborhood fixers.
+          Upload a photo and details of your furniture or plumbing issue. We'll connect you with a local specialist.
         </p>
       </div>
 
@@ -395,7 +387,7 @@ const ReportProblemPage = () => {
             rows={4}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Describe what is damaged, how it happened, and what needs fixing (e.g., Wooden dining chair leg fractured at base joint; needs re-gluing and dowel bracket bracing)."
+            placeholder="Describe the issue and what needs fixing (e.g., dining chair leg has come loose, or kitchen sink pipe is leaking)."
             className="w-full p-4 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all leading-relaxed"
             required
           />
@@ -477,10 +469,10 @@ const ReportProblemPage = () => {
           <Sparkles className="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="font-bold">
-              Circular Economy Diagnostic Hook Active
+              Furniture & Plumbing Repair Guidance
             </p>
             <p className="text-teal-800 leading-relaxed">
-              Repairing this {category.toLowerCase()} item saves an estimated <strong>{aiPreview.carbonSavings}</strong> and prevents unnecessary recycling energy. (Computer Vision multimodal AI classifier is modularly prepared at <code>/api/ai/analyze-image</code>).
+              {category === 'Plumbing' ? 'Timely plumbing repairs can help prevent water loss.' : aiPreview.circularBenefit} (The current diagnostic suggestions are rule-based; the future image-analysis endpoint is at <code>/api/ai/analyze-image</code>).
             </p>
           </div>
         </div>

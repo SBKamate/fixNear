@@ -9,14 +9,8 @@ import {
   Leaf,
   PiggyBank,
   Sparkles,
-  Cpu,
   Armchair,
-  Tv,
   Droplet,
-  Zap,
-  Package,
-  CheckCircle2,
-  Clock,
   Award
 } from 'lucide-react';
 import ServiceCard from '../components/ServiceCard';
@@ -25,45 +19,17 @@ const HomePage = () => {
   const categories = [
     {
       title: 'Furniture',
-      description: 'Broken wooden chairs, dining tables, doors, cabinets, and antique restorations.',
+      description: 'Broken chairs, dining tables, doors, cabinets, sofa frames, and wood restoration.',
       icon: Armchair,
       color: 'bg-amber-600',
-      count: '32 Fixers',
-    },
-    {
-      title: 'Electronics',
-      description: 'Laptops, mobile phones, printed circuit boards (PCBs), monitors, and audio gear.',
-      icon: Cpu,
-      color: 'bg-blue-600',
-      count: '48 Fixers',
-    },
-    {
-      title: 'Home Appliances',
-      description: 'Microwaves, refrigerators, washing machines, blenders, and vacuum cleaners.',
-      icon: Tv,
-      color: 'bg-teal-600',
-      count: '40 Fixers',
+      count: '3 Demo Shops',
     },
     {
       title: 'Plumbing',
-      description: 'Pipe leaks, bathroom fittings, tap dripping, drain blockage, and valve seals.',
+      description: 'Leaking taps, pipe joints, blocked drains, washbasins, and bathroom fittings.',
       icon: Droplet,
       color: 'bg-cyan-600',
-      count: '29 Fixers',
-    },
-    {
-      title: 'Electrical',
-      description: 'Short circuits, faulty switchboards, power socket surges, and rewiring.',
-      icon: Zap,
-      color: 'bg-orange-600',
-      count: '35 Fixers',
-    },
-    {
-      title: 'Other',
-      description: 'Bicycles, garden equipment, metal fittings, luggage wheels, and miscellaneous goods.',
-      icon: Package,
-      color: 'bg-slate-700',
-      count: '18 Fixers',
+      count: '3 Demo Shops',
     },
   ];
 
@@ -71,40 +37,40 @@ const HomePage = () => {
     {
       step: '01',
       title: 'Snap & Describe Problem',
-      desc: 'Take a clear photo of your broken household item, select the category, and share your neighborhood location.',
+      desc: 'Take a clear photo of your furniture or plumbing issue, select the service category, and share your neighborhood location.',
     },
     {
       step: '02',
       title: 'Match Nearby Repairers',
-      desc: 'FixNear matches your issue with verified local technicians based on proximity and category expertise.',
+      desc: 'FixNear helps match your issue with local furniture and plumbing specialists based on area and expertise.',
     },
     {
       step: '03',
       title: 'Repair, Reuse & Save',
-      desc: 'Get your item restored, extend its lifecycle, save up to 70% compared to buying new, and prevent landfill waste.',
+      desc: 'Get your furniture restored or plumbing issue fixed, extend useful life and avoid unnecessary replacement.',
     },
   ];
 
   const benefits = [
     {
       icon: PiggyBank,
-      title: 'Save up to 70% in Costs',
-      desc: 'Fixing an existing appliance or chair is a fraction of the cost of purchasing a brand-new replacement.',
+      title: 'Save on Replacement Costs',
+      desc: 'Repairing a chair, table, pipe or tap can cost less than replacing furniture or repairing avoidable water damage.',
     },
     {
       icon: Leaf,
-      title: 'Cut Carbon & E-Waste',
-      desc: 'Every item repaired prevents up to 15 kg of carbon emissions and spares our soil from toxic electronic waste.',
+      title: 'Reduce Waste & Water Loss',
+      desc: 'Furniture restoration keeps usable materials in circulation, while timely plumbing repairs help prevent water loss.',
     },
     {
       icon: HeartHandshakeIcon,
       title: 'Empower Local Craftsmen',
-      desc: 'Your repair payments support neighborhood artisans, electricians, and independent repair workshops directly.',
+      desc: 'Your repair payments support neighborhood carpenters, furniture restorers and plumbing specialists directly.',
     },
     {
       icon: ShieldCheck,
-      title: 'Verified & Safe Service',
-      desc: 'Access verified technician profiles with peer reviews, transparent quotes, and direct contact.',
+      title: 'Compare Local Specialists',
+      desc: 'Compare local specialist profiles, customer ratings, transparent quotes, and service areas.',
     },
   ];
 
@@ -137,7 +103,7 @@ const HomePage = () => {
 
           {/* Subtitle */}
           <p className="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg lg:text-xl font-normal leading-relaxed">
-            Connect with certified neighborhood repairers for damaged furniture, electronics, appliances, and home gear. Save money, extend product lifecycles, and protect our environment.
+            Connect with local specialists for furniture restoration and plumbing repairs. Save money, extend product lifecycles, and reduce avoidable waste.
           </p>
 
           {/* CTAs */}
@@ -192,11 +158,11 @@ const HomePage = () => {
             What Needs Fixing Today?
           </h2>
           <p className="text-slate-600 text-sm sm:text-base">
-            Select a category below to instantly submit your repair request and get matched with experienced local technicians.
+            Choose one of the two focused categories. Three sample shop profiles are shown for each category in this college demonstration.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 max-w-4xl mx-auto gap-6">
           {categories.map((cat, idx) => (
             <ServiceCard key={idx} {...cat} />
           ))}
@@ -256,7 +222,7 @@ const HomePage = () => {
               Why Repair Instead of Replace?
             </h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Every year millions of repairable appliances, chairs, and electronics are dumped into landfills. FixNear promotes mindful consumption by rebuilding value locally.
+              Furniture and plumbing problems are often repairable. FixNear helps people restore useful furniture, fix leaks and support neighborhood specialists.
             </p>
           </div>
 

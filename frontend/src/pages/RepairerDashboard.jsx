@@ -200,9 +200,9 @@ const RepairerDashboard = () => {
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card space-y-2">
-          <span className="text-xs font-semibold text-slate-500">Circular Impact</span>
-          <p className="text-2xl sm:text-3xl font-extrabold text-teal-600">~68 kg</p>
-          <span className="text-[11px] text-slate-400">Total estimated CO2 saved</span>
+          <span className="text-xs font-semibold text-slate-500">Service Specialities</span>
+          <p className="text-2xl sm:text-3xl font-extrabold text-teal-600">{profile?.serviceCategories?.length || 1}</p>
+          <span className="text-[11px] text-slate-400">Furniture and/or Plumbing</span>
         </div>
       </div>
 

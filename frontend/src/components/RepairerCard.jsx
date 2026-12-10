@@ -29,8 +29,9 @@ const RepairerCard = ({ repairer, onBook }) => {
             <div>
               <div className="flex items-center gap-1.5">
                 <h4 className="font-bold text-navy-900 text-base leading-snug">{name}</h4>
-                <Award className="w-4 h-4 text-teal-600" title="Verified Hub Partner" />
+                <Award className="w-4 h-4 text-teal-600" title={repairer.badge || "Repair Partner"} />
               </div>
+              {repairer.badge && <p className="text-[10px] text-teal-700 font-semibold mt-0.5">{repairer.badge}</p>}
               <div className="flex items-center gap-1 text-xs text-slate-500 mt-0.5">
                 <MapPin className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
                 <span className="truncate max-w-[180px]">{repairer.location}</span>
@@ -63,7 +64,7 @@ const RepairerCard = ({ repairer, onBook }) => {
 
         {/* Description */}
         <p className="text-xs text-slate-600 line-clamp-2 mb-4 leading-relaxed">
-          {repairer.description || 'Experienced in repairing household electronics, appliances, and circular refurbishment.'}
+          {repairer.description || 'Local furniture and plumbing repair specialist.'}
         </p>
 
         {/* Key Metrics */}

@@ -171,9 +171,9 @@ const DocumentationPage = () => {
               <ul className="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
                 <li>UC-1: Register & Log in with secure credentials</li>
                 <li>UC-2: Upload damage photo with drag-and-drop</li>
-                <li>UC-3: Categorize item (Furniture, Electronics, Appliance, etc.)</li>
+                <li>UC-3: Categorize item (Furniture or Plumbing)</li>
                 <li>UC-4: Enter problem description, neighborhood, and time</li>
-                <li>UC-5: Search and filter local verified technicians</li>
+                <li>UC-5: Search and filter local furniture and plumbing repairers</li>
                 <li>UC-6: Track real-time repair lifecycle status</li>
                 <li>UC-7: Book service and confirm estimated pricing</li>
               </ul>
@@ -267,7 +267,7 @@ const DocumentationPage = () => {
               <ul className="text-slate-600 space-y-1 font-mono text-[11px]">
                 <li>_id: ObjectId [PK]</li>
                 <li>userId: ObjectId [FK → User]</li>
-                <li>serviceCategories: [String]</li>
+                <li>serviceCategories: [Furniture, Plumbing]</li>
                 <li>location: String</li>
                 <li>experience: String</li>
                 <li>availability: String</li>
