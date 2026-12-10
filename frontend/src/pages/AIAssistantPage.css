@@ -1,0 +1,73 @@
+.ai-page {
+  background: #f5f8f7;
+  min-height: 100vh;
+  padding: 50px 20px;
+}
+
+.ai-container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.ai-container h1 {
+  color: #176b59;
+  font-size: 32px;
+}
+
+.upload-card,
+.result-card {
+  background: white;
+  padding: 30px;
+  margin-top: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.upload-card input,
+.upload-card textarea {
+  width: 100%;
+  margin: 15px 0;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+}
+
+.preview-image {
+  display: block;
+  max-width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  margin: 20px auto;
+  border-radius: 10px;
+}
+
+.ai-page button {
+  background: #168b73;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.ai-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.report-content {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  margin-top: 25px;
+  color: #333;
+}
+
+.error {
+  color: red;
+}
+
+.loading {
+  color: #168b73;
+  margin-top: 20px;
+}
