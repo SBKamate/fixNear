@@ -48,10 +48,15 @@ const ReportProblemPage = () => {
 
   // AI Diagnostic modular preview
   const [aiPreview, setAiPreview] = useState({
+    
     circularScore: 88,
     circularBenefit: 'Keeps useful materials in circulation.',
     tip: 'Repairing instead of replacing keeps useful materials in circulation and can prevent avoidable water loss.',
   });
+  const [aiLoading, setAiLoading] = useState(false);
+const [aiSuggestions, setAiSuggestions] = useState('');
+const [aiIsValid, setAiIsValid] = useState(null);
+const [aiError, setAiError] = useState('');
 
   useEffect(() => {
     const requestedCategory = searchParams.get('category');
@@ -80,6 +85,9 @@ const ReportProblemPage = () => {
     }
 
     setError('');
+     setAiSuggestions('');
+    setAiError('');
+    setAiIsValid(null);
     setImageFile(file);
 
     const reader = new FileReader();
@@ -108,13 +116,67 @@ const ReportProblemPage = () => {
 
   const handleRemoveImage = () => {
     setImageFile(null);
-    setImagePreview(null);
+     setImagePreview(null);
+    setAiSuggestions('');
+    setAiError('');
+    setAiIsValid(null);
+
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
+
+  const handleAnalyzeImage = async () => {
+  if (!imageFile) {
+    setAiError('Please upload a product photo first.');
+    return;
+  }
+
+  setAiLoading(true);
+  setAiError('');
+  setAiSuggestions('');
+
+  try {
+    const formData = new FormData();
+    formData.append('image', imageFile);
+    formData.append('category', category);
+    formData.append('description', description);
+
+    const res = await aiService.analyzeImage(formData);
+        if (res.data?.success && res.data?.data) {
+        const { isValid, reason, aiSuggestions: suggestions, detectedCategory } = res.data.data;
+        setAiIsValid(isValid);
+
+        if (!isValid) {
+          setAiError(
+            reason || 'This image is not related to Furniture or Plumbing repairs. Please upload a relevant photo.'
+          );
+          setAiSuggestions('');
+        } else {
+          setAiSuggestions(suggestions);
+          if (detectedCategory && ['Furniture', 'Plumbing'].includes(detectedCategory)) {
+            setCategory(detectedCategory);
+          }
+        }
+      } else {
+        setAiError('AI could not generate suggestions for this image.');
+      }
+  } catch (err) {
+    setAiError(err.message || 'Failed to analyze image with AI.');
+  } finally {
+    setAiLoading(false);
+  }
+};
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    if (!imageFile) {
+  setError('Please upload a photo of the Furniture or Plumbing problem.');
+  return;
+}
+if (aiIsValid === false) {
+  setError('Please upload a valid Furniture or Plumbing photo before submitting.');
+  return;
+}
 
     // Validation
     if (!category) {
@@ -263,7 +325,8 @@ const ReportProblemPage = () => {
       )}
 
       <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-soft space-y-8">
-        {/* Section 1: Image Upload */}
+        {/* Section 1: Image Upload */
+        }
         <div className="space-y-3">
           <label className="block text-sm font-bold text-navy-900">
             Upload Photo of Damaged Product
@@ -330,7 +393,49 @@ const ReportProblemPage = () => {
             onChange={(e) => e.target.files && handleFile(e.target.files[0])}
             accept="image/jpeg,image/png,image/webp,image/gif"
             className="hidden"
+
           />
+          {imagePreview && (
+  <div className="pt-2 space-y-3">
+    <button
+      type="button"
+      onClick={handleAnalyzeImage}
+      disabled={aiLoading}
+      className="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-teal-600 text-white text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center gap-2 disabled:opacity-50"
+    >
+      {aiLoading ? (
+        <>
+          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+          <span>Analyzing Damage with Gemini AI...</span>
+        </>
+      ) : (
+        <>
+          <Sparkles className="w-4 h-4 text-teal-300" />
+          <span>Analyze Photo with AI</span>
+        </>
+      )}
+    </button>
+
+    {aiError && (
+      <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
+        <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+        <span>{aiError}</span>
+      </div>
+    )}
+
+    {aiSuggestions && (
+      <div className="p-4 sm:p-5 rounded-2xl bg-teal-50/80 border border-teal-200 text-xs sm:text-sm text-navy-900 space-y-2">
+        <div className="flex items-center gap-2 font-bold text-teal-800">
+          <Sparkles className="w-4 h-4 text-teal-600" />
+          <span>FixNear Gemini AI Repair Analysis</span>
+        </div>
+        <div className="text-slate-700 whitespace-pre-line leading-relaxed">
+          {aiSuggestions}
+        </div>
+      </div>
+    )}
+  </div>
+)}
         </div>
 
         {/* Section 2: Category and Details */}

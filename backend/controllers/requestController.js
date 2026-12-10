@@ -1,7 +1,9 @@
+const fs = require('fs');
 const ServiceRequest = require('../models/ServiceRequest');
 const User = require('../models/User');
 const { getDBStatus } = require('../config/db');
 const { uploadImage } = require('../services/storageService');
+const { validateAndAnalyzeImage } = require('./aiController');
 const mockDB = require('../services/mockDatabase');
 
 // @desc    Create a new service request with uploaded image
@@ -27,14 +29,50 @@ exports.createRequest = async (req, res, next) => {
       });
     }
 
+    // Require an image so users cannot bypass image validation
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please upload a photo of the damaged Furniture or Plumbing item.',
+      });
+    }
+
+    // Validate image content with Gemini AI before saving
+    const aiCheck = await validateAndAnalyzeImage(req.file, description, category);
+
+    if (!aiCheck.isValid) {
+      if (req.file.path && fs.existsSync(req.file.path)) {
+        fs.unlinkSync(req.file.path);
+      }
+      return res.status(400).json({
+        success: false,
+        message:
+          aiCheck.reason ||
+          'Uploaded image does not appear to be Furniture or Plumbing damage. Please upload a valid repair photo.',
+      });
+    }
+
+    if (
+      ['Furniture', 'Plumbing'].includes(aiCheck.detectedCategory) &&
+      aiCheck.detectedCategory !== category
+    ) {
+      if (req.file.path && fs.existsSync(req.file.path)) {
+        fs.unlinkSync(req.file.path);
+      }
+      return res.status(400).json({
+        success: false,
+        message: `This image shows ${aiCheck.detectedCategory} damage. Please change the Product Category to "${aiCheck.detectedCategory}".`,
+      });
+    }
+
     // Process image upload
     const uploadedMedia = await uploadImage(req.file, req);
 
-    // AI heuristic / diagnosis stub for future image classification
+    // Store real Gemini AI diagnosis
     const aiDiagnosis = {
-      detectedCategory: category,
-      confidence: 0.92,
-      recommendedAction: `Inspect ${category.toLowerCase()} hardware and assess repairable components rather than discarding.`,
+      detectedCategory: aiCheck.detectedCategory,
+      confidence: 0.95,
+      recommendedAction: aiCheck.reason || `Inspect ${category.toLowerCase()} issue.`,
     };
 
     let customerId = req.user ? req.user._id : null;
